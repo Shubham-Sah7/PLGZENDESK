@@ -184,6 +184,42 @@ dialog img{max-height:86vh;width:auto;margin:0 auto;border:1px solid #333}
 dialog p{color:#e4e4e7;font-size:12.5px;text-align:center;margin-top:10px}
 dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:500 12px var(--sans);padding:7px 11px;cursor:pointer}
 
+/* scannable additions */
+.stands{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--card);margin-top:14px}
+.stands > div{padding:16px 18px}
+.stands > div + div{border-left:1px solid var(--line)}
+.stands .k{font:500 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.stands h4{margin:6px 0 4px;font-size:17px}
+.stands p{font-size:12.5px;color:var(--muted)}
+.where{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font-size:12px;color:var(--muted-2)}
+.where b{font-weight:500;color:var(--ink-2)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);padding:16px}
+.pcard .n{font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--accent)}
+.pcard h4{margin:8px 0 4px;font-size:16px}
+.pcard p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.who-card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.who-card.primary{border-color:var(--accent)}
+.who-top{padding:16px 16px 12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line-soft)}
+.avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;font:500 12px/1 var(--mono);background:#f3efe6;color:var(--ink)}
+.who-card.primary .avatar{background:var(--accent);color:#fff}
+.who-top h4{font-size:15px;line-height:1.2}
+.who-top div span{font-size:11.5px;color:var(--muted-2);display:block;margin-top:2px}
+.who-quote{padding:12px 16px;font-family:var(--serif);font-size:15px;line-height:1.35;color:var(--ink);border-bottom:1px solid var(--line-soft)}
+.who-rows{padding:4px 16px 14px;margin:0}
+.who-rows div{padding:8px 0;border-bottom:1px dashed var(--line-soft)}
+.who-rows div:last-child{border-bottom:0}
+.who-rows dt{font:500 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.who-rows dd{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.who-rows .gets dt{color:var(--accent)}
+.who-foot{margin-top:auto;padding:10px 16px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:4px}
+.chip{font:500 10.5px/1 var(--sans);padding:4px 6px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.tldr{display:flex;gap:10px;align-items:baseline;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.tldr .label{color:var(--accent);flex:none}
+@media (max-width:1000px){.people{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.stands,.pgrid{grid-template-columns:1fr}.stands > div + div{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:560px){.people{grid-template-columns:1fr}}
 @media (max-width:860px){
   h1{font-size:34px}
   h2{font-size:24px}
@@ -233,8 +269,8 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
 
 <section id="overview" class="hero">
   <span class="eyebrow">Relay · Product design case study · 2026</span>
-  <h1>Letting a trial admin see their employees get help, on day one</h1>
-  <p class="lede">Relay is an employee service desk. IT and HR teams answer requests from Slack and Teams, with an AI agent and no-code Action Flows. This redesign gets a new admin from sign-up to the moment it works for an employee, with three questions and one step at a time.</p>
+  <h1>Let a trial admin see her employees get help, on day one</h1>
+  <p class="lede">Relay is an employee help desk for IT and HR teams. This redesign gets a new admin from sign-up to “it works” in three questions.</p>
 
   <dl class="meta">
     <div><dt>Product</dt><dd>Relay (concept)</dd></div>
@@ -242,6 +278,14 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
     <div><dt>Timeline</dt><dd>2026</dd></div>
     <div><dt>Surfaces</dt><dd>Web app, Slack, Teams</dd></div>
   </dl>
+
+  <div class="shorthead"><h3>What Relay stands for</h3><span class="small">Three jobs, one chat</span></div>
+  <div class="stands">
+    <div><span class="k">01 · Answer</span><h4>Replies on its own</h4><p>The AI agent answers from your help articles.</p></div>
+    <div><span class="k">02 · Act</span><h4>Gets things done</h4><p>Action Flows reset passwords and grant access.</p></div>
+    <div><span class="k">03 · Hand off</span><h4>Brings in a person</h4><p>Agents take over with the whole conversation.</p></div>
+  </div>
+  <p class="where"><span>Where employees ask:</span><b>Slack</b><b>Microsoft Teams</b><b>Web widget</b><b>Email</b></p>
 
   <div class="shorthead">
     <h3>The short version</h3>
@@ -265,21 +309,19 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
   <div class="sec-head">
     <span class="eyebrow">01 · The problem</span>
     <h2>The value is on the employee's side. The trial only shows the agent's.</h2>
-    <p class="body">An admin signs up to stop answering the same questions in a Slack channel. What would convince her is seeing an employee get an answer there. But that needs an app install, which often needs someone else's approval. Until then, she's looking at an empty ticket queue.</p>
+    <p class="tldr"><span class="label">In short</span>Seeing Slack or Teams in action needs an install, and an install needs someone's approval.</p>
   </div>
-
-  <div>
-    <div class="prob"><span class="n">P1</span><h4>A full workspace, with no direction</h4><p>A new admin lands in an agent workspace with many setup areas. Nothing says which one matters first.</p></div>
-    <div class="prob"><span class="n">P2</span><h4>The AI agent is a black box</h4><p>When it answers, admins can't see why it picked an article or a flow, or why it handed off. Trust is hard to build.</p></div>
-    <div class="prob"><span class="n">P3</span><h4>The employee experience is invisible</h4><p>Seeing what an employee sees in Slack or Teams needs an install first, and that often needs an approver.</p></div>
-    <div class="prob"><span class="n">P4</span><h4>Checklists drift from reality</h4><p>Steps ticked by hand get out of sync with what the admin actually did.</p></div>
-    <div class="prob"><span class="n">P5</span><h4>Payment asks arrive without context</h4><p>“Buy your trial” sits in a banner the whole time, unrelated to the moment the admin hits a limit or sees value.</p></div>
-    <div class="prob"><span class="n">P6</span><h4>Daily agent work has friction</h4><p>No saved replies, SLA timers, merging, attachments or customer profiles, so agents work around the tool.</p></div>
+  <div class="pgrid">
+    <div class="pcard"><span class="n">P1</span><h4>No direction</h4><p>Many setup areas. Nothing says what comes first.</p></div>
+    <div class="pcard"><span class="n">P2</span><h4>AI is a black box</h4><p>Admins can't see why it answered or handed off.</p></div>
+    <div class="pcard"><span class="n">P3</span><h4>Employee side is hidden</h4><p>Seeing it needs an install, and an approver.</p></div>
+    <div class="pcard"><span class="n">P4</span><h4>Checklists drift</h4><p>Ticked by hand, so out of sync with reality.</p></div>
+    <div class="pcard"><span class="n">P5</span><h4>Payment asks, out of context</h4><p>A “Buy” banner that never matches the moment.</p></div>
+    <div class="pcard"><span class="n">P6</span><h4>Slow daily work</h4><p>No saved replies, SLA timers, merging or profiles.</p></div>
   </div>
-
   <div class="callout">
     <span class="label">Design question</span>
-    <p>How might we let an admin see her employees get help, before she has to ask anyone for an install or a budget?</p>
+    <p>How might we let an admin see her employees get help, before she asks anyone for an install or a budget?</p>
   </div>
 </section>
 
@@ -287,57 +329,54 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
   <div class="sec-head">
     <span class="eyebrow">02 · The users</span>
     <h2>Four people, one request: “I need help”</h2>
-    <p class="body">Every request has a person on each side. A trial reaches only one of them: the admin who signed up. These are proto-personas drawn from the brief and from walking through the product, not from interviews.</p>
+    <p class="tldr"><span class="label">In short</span>The trial reaches only Maya. She has to believe it works for the other three.</p>
   </div>
 
-  <div class="grid g2">
-    <div class="card persona">
-      <span class="tag primary">Primary</span>
-      <h3>Maya, trial admin</h3>
-      <p class="who">IT or People Ops lead · 50–1,000 employees</p>
-      <p class="quote">“Show me it works for my people before I roll it out.”</p>
-      <dl>
-        <div><dt>Goal</dt><dd>Replace a shared inbox or Slack channel, in an hour this week.</dd></div>
-        <div><dt>Pain points</dt><dd>Doesn't know where to start. Worried the AI will embarrass her in front of staff.</dd></div>
-        <div><dt>What the design must do</dt><dd>Show one next step, and show the employee's side early.</dd></div>
+  <div class="people">
+    <article class="who-card primary">
+      <div class="who-top"><span class="avatar">MA</span><div><h4>Maya</h4><span>Trial admin · IT or People Ops</span></div></div>
+      <p class="who-quote">“Show me it works for my people first.”</p>
+      <dl class="who-rows">
+        <div><dt>Wants</dt><dd>A help desk running in an hour</dd></div>
+        <div><dt>Blocked by</dt><dd>No clear start; fear the AI says something wrong</dd></div>
+        <div class="gets"><dt>Relay gives her</dt><dd>One next step, and the Employee view</dd></div>
       </dl>
-    </div>
-    <div class="card persona">
-      <span class="tag">Secondary</span>
-      <h3>Priya, service agent</h3>
-      <p class="who">Works the queue every day</p>
-      <p class="quote">“Don't make me click five times to send the same reply.”</p>
-      <dl>
-        <div><dt>Goal</dt><dd>Clear the queue, starting with what's urgent.</dd></div>
-        <div><dt>Pain points</dt><dd>Repeats the same answers. Can't see what's overdue at a glance.</dd></div>
-        <div><dt>What the design must do</dt><dd>Keep familiar patterns, and cut repeated work.</dd></div>
+      <div class="who-foot"><span class="chip">Onboarding</span><span class="chip">Launchpad</span><span class="chip">Employee view</span></div>
+    </article>
+    <article class="who-card">
+      <div class="who-top"><span class="avatar">PR</span><div><h4>Priya</h4><span>Service agent · works the queue</span></div></div>
+      <p class="who-quote">“Don't make me type the same reply again.”</p>
+      <dl class="who-rows">
+        <div><dt>Wants</dt><dd>Clear the urgent tickets first</dd></div>
+        <div><dt>Blocked by</dt><dd>Repeat answers; can't see what's overdue</dd></div>
+        <div class="gets"><dt>Relay gives her</dt><dd>Macros, SLA timers, merge, profiles</dd></div>
       </dl>
-    </div>
-    <div class="card persona">
-      <span class="tag">Secondary</span>
-      <h3>Aarav, employee</h3>
-      <p class="who">Requester · never opens the helpdesk</p>
-      <p class="quote">“My VPN keeps dropping. Can someone just fix it?”</p>
-      <dl>
-        <div><dt>Goal</dt><dd>An answer or an action, in Slack or Teams, often from a phone.</dd></div>
-        <div><dt>Pain points</dt><dd>Forms. Bots that loop. Not knowing if anyone saw the request.</dd></div>
-        <div><dt>What the design must do</dt><dd>Answer, or hand off to a person with the whole conversation.</dd></div>
+      <div class="who-foot"><span class="chip">Views</span><span class="chip">Ticket</span><span class="chip">Macros</span></div>
+    </article>
+    <article class="who-card">
+      <div class="who-top"><span class="avatar">AA</span><div><h4>Aarav</h4><span>Employee · never opens the help desk</span></div></div>
+      <p class="who-quote">“My VPN keeps dropping. Just fix it.”</p>
+      <dl class="who-rows">
+        <div><dt>Wants</dt><dd>An answer in Slack, often on his phone</dd></div>
+        <div><dt>Blocked by</dt><dd>Forms, bots that loop, silence</dd></div>
+        <div class="gets"><dt>Relay gives him</dt><dd>An answer, an action, or a person</dd></div>
       </dl>
-    </div>
-    <div class="card persona">
-      <span class="tag">Design check</span>
-      <h3>Daniel, budget owner</h3>
-      <p class="who">Approves the purchase</p>
-      <p class="quote">“What will this cost for our team, and is anything lost if we upgrade?”</p>
-      <dl>
-        <div><dt>Goal</dt><dd>A clear per-seat cost, and proof it's being used.</dd></div>
-        <div><dt>Pain points</dt><dd>Only sees the tool when it's time to pay.</dd></div>
-        <div><dt>What the design must do</dt><dd>Show the real price for this team, and keep all trial setup.</dd></div>
+      <div class="who-foot"><span class="chip">Slack</span><span class="chip">Teams</span><span class="chip">AI agent</span></div>
+    </article>
+    <article class="who-card">
+      <div class="who-top"><span class="avatar">DA</span><div><h4>Daniel</h4><span>Budget owner · approves the buy</span></div></div>
+      <p class="who-quote">“What does it cost us, and do we lose anything?”</p>
+      <dl class="who-rows">
+        <div><dt>Wants</dt><dd>A clear price per seat</dd></div>
+        <div><dt>Blocked by</dt><dd>Only sees the tool at payment time</dd></div>
+        <div class="gets"><dt>Relay gives him</dt><dd>The exact monthly price; trial setup kept</dd></div>
       </dl>
-    </div>
+      <div class="who-foot"><span class="chip">Plans</span><span class="chip">Upgrade</span></div>
+    </article>
   </div>
+  <p class="small" style="margin-top:10px">Proto-personas from the brief and a walkthrough of the product, not from interviews.</p>
 
-  <div class="sub"><h3>Their journey through a trial</h3><p class="body">One screen is built for each step. The highlighted steps are where the admin first sees value from the employee's side.</p></div>
+  <div class="sub"><h3>Their journey through a trial</h3><p class="body">Orange steps are where Maya first sees value from the employee's side.</p></div>
   <ol class="journey">
     <li><span class="n">01</span><b>Sign up</b><span>Google or email</span></li>
     <li><span class="n">02</span><b>3 questions</b><span>Team, channels, AI agent</span></li>
@@ -356,7 +395,7 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
   <div class="sec-head">
     <span class="eyebrow">03 · The solution</span>
     <h2>See it work for an employee first. Set it up after.</h2>
-    <p class="body">The trial is reordered around one moment: an employee asks a question and gets help. Everything before it is as short as possible, and everything after it is asked for only when it's needed.</p>
+    <p class="tldr"><span class="label">In short</span>Reorder the trial around one moment: an employee asks and gets help.</p>
   </div>
 
   <div class="compare">
@@ -451,15 +490,15 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
   <div class="sec-head">
     <span class="eyebrow">05 · Simplifying onboarding</span>
     <h2>Three questions, and each one changes what the admin gets</h2>
-    <p class="body">I kept only the questions that shape the first session. Anything that doesn't change what the admin sees today moves to Settings, for later.</p>
+    <p class="tldr"><span class="label">In short</span>If a question doesn't change the first session, it moves to Settings.</p>
   </div>
 
   <div class="qrow">
     <div class="qtext">
       <span class="n">Question 1 of 3</span>
       <h3>About your team</h3>
-      <p class="body">Company name, team size as five chips (no typing), and what the team handles: IT, HR and People, or both.</p>
-      <div class="why"><b>Why it matters</b>The answer picks the starter articles, Action Flow templates and sample tickets. An HR team sees payslip and leave questions, not VPN problems.</div>
+      <p class="body">Name, team size (five chips), and IT, HR or both.</p>
+      <div class="why"><b>Why it matters</b>Picks the starter articles, flows and sample tickets. HR sees payslip questions, not VPN problems.</div>
     </div>
     <figure><div class="shot"><img src="/case-study/img/onboarding-1.jpg" alt="Onboarding step 1: company name, team size chips and use case cards" loading="lazy"></div></figure>
   </div>
@@ -467,8 +506,8 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
     <div class="qtext">
       <span class="n">Question 2 of 3</span>
       <h3>Where employees ask for help</h3>
-      <p class="body">Slack, Microsoft Teams, email or a web portal. Several can be chosen.</p>
-      <div class="why"><b>Why it matters</b>It sets the deployment step. A Teams-only company sees “Deploy to Microsoft Teams”, not a generic “connect a channel”.</div>
+      <p class="body">Slack, Teams, email or web. Pick any.</p>
+      <div class="why"><b>Why it matters</b>Sets the setup step: a Teams company sees “Deploy to Teams”.</div>
     </div>
     <figure><div class="shot"><img src="/case-study/img/onboarding-2.jpg" alt="Onboarding step 2: choose Slack, Microsoft Teams, Email or Web portal" loading="lazy"></div></figure>
   </div>
@@ -476,8 +515,8 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
     <div class="qtext">
       <span class="n">Question 3 of 3</span>
       <h3>Meet your AI agent</h3>
-      <p class="body">Give it a name and pick a tone: friendly, professional or concise. A Slack-style preview updates as the tone changes.</p>
-      <div class="why"><b>Why it matters</b>It's the admin's first look at the employee's side, before the workspace exists. Naming the agent creates ownership early.</div>
+      <p class="body">A name and a tone. A live Slack preview updates as you choose.</p>
+      <div class="why"><b>Why it matters</b>Her first look at the employee's side, before the workspace even exists.</div>
     </div>
     <figure><div class="shot"><img src="/case-study/img/onboarding-3.jpg" alt="Onboarding step 3: name the AI agent and pick a tone" loading="lazy"></div></figure>
   </div>
@@ -503,7 +542,7 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
     </div>
   </div>
 
-  <div class="sub"><h3>Then one step at a time</h3><p class="body">The Launchpad has seven steps. Each one is worked out from what's actually in the workspace, so nothing is ticked by hand and progress can't drift. Home shows only the next step.</p></div>
+  <div class="sub"><h3>Then one step at a time</h3><p class="body">Seven steps, each checked against the workspace. Home shows only the next one.</p></div>
   <div class="grid g2">
     <figure><div class="shot"><img src="/case-study/img/launchpad.jpg" alt="Launchpad dialog listing seven setup steps" loading="lazy"></div><figcaption>Launchpad opens from the trial bar. Done steps are crossed out, and the next one is highlighted.</figcaption></figure>
     <div class="tbl-scroll">
@@ -527,7 +566,7 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
   <div class="sec-head">
     <span class="eyebrow">06 · Design decisions</span>
     <h2>Each screen solves one problem from the list</h2>
-    <p class="body">For every area: the problem it answers, what I decided, and the details that make it work.</p>
+    <p class="tldr"><span class="label">How to read</span>Problem → Decision → the details that make it work.</p>
   </div>
 
   <div class="decision">
@@ -559,8 +598,6 @@ dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;font:5
       <li><strong>Only live content:</strong> published articles and live flows, so it matches what employees will get.</li>
       <li><strong>“Yes, thanks”</strong> counts as resolved by the AI, and the resolution rate goes up.</li>
       <li><strong>Live replies:</strong> an agent's answer appears in the employee's chat within seconds.</li>
-      <li><strong>Behind the scenes:</strong> a log of each decision, with links to open the ticket.</li>
-      <li><strong>Readiness check:</strong> AI on, articles published, flows live, each with a fix link.</li>
       <li><strong>Clean hand-off:</strong> the ticket starts from the question, not the bot's greeting.</li>
     </ul>
   </div>
